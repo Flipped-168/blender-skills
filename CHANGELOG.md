@@ -1,5 +1,19 @@
 # Changelog
 
+## [Unreleased]
+
+### Agent workflows
+
+- Combined four related workflows into 28 skills. Core includes project recipes, PBR materials includes surface detail, weather includes sky lighting, and export includes delivery checks. All 45 headless tool names still work. See the [migration table](docs/install.md#upgrading) for renamed skills and direct script paths.
+- Added an optional [Hermes Agent plugin](docs/install.md#hermes-agent) with access to the local runner, scripts and references. Thanks to DrGekoz for #40.
+
+### Framing and delivery
+
+- `render_batch --region` renders a detail at the intended pixel scale, reports the saved crop dimensions and restores the original render border.
+- `camera_frame` can fit a nested collection, measure evaluated mesh vertices and enforce a minimum fraction of the safe area across a shot.
+- `check_export` can check the world bounds center, count distinct materials assigned to faces and reject out-of-range or collapsed UVs on a single tile.
+- Wire reviews avoid spikes on acute triangles (#38 by dennev) and account for parent scale. Mesh checks reject mixed or excluded targets instead of reporting a partial success.
+
 ## [2.0.0] - 2026-12-12
 
 ### Agent workflows
